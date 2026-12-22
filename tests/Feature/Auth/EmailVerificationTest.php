@@ -90,13 +90,14 @@ class EmailVerificationTest extends TestCase
     public function test_verified_user_is_redirected_to_dashboard_from_verification_prompt(): void
     {
         $user = User::factory()->create();
+        $team = $user->personalTeam();
 
         Event::fake();
 
         $response = $this->actingAs($user)->get(route('verification.notice'));
 
         Event::assertNotDispatched(Verified::class);
-        $response->assertRedirect('/dashboard');
+        $response->assertRedirect("/{$team->slug}/dashboard");
     }
 
     public function test_already_verified_user_visiting_verification_link_is_redirected_without_firing_event_again(): void

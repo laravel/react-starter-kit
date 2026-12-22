@@ -10,6 +10,9 @@ use App\Http\Responses\LoginResponse;
 /* @chisel-passkeys */
 use App\Http\Responses\PasskeyLoginResponse;
 /* @end-chisel-passkeys */
+/* @chisel-email-verification */
+use App\Http\Responses\RedirectAsIntended;
+/* @end-chisel-email-verification */
 /* @chisel-registration */
 use App\Http\Responses\RegisterResponse;
 /* @end-chisel-registration */
@@ -38,6 +41,9 @@ use Laravel\Fortify\Contracts\VerifyEmailResponse as VerifyEmailResponseContract
 /* @end-chisel-email-verification */
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
+/* @chisel-email-verification */
+use Laravel\Fortify\Http\Responses\RedirectAsIntended as FortifyRedirectAsIntended;
+/* @end-chisel-email-verification */
 /* @chisel-passkeys */
 use Laravel\Passkeys\Contracts\PasskeyLoginResponse as PasskeyLoginResponseContract;
 
@@ -62,6 +68,7 @@ class FortifyServiceProvider extends ServiceProvider
         /* @end-chisel-2fa */
         /* @chisel-email-verification */
         $this->app->singleton(VerifyEmailResponseContract::class, VerifyEmailResponse::class);
+        $this->app->bind(FortifyRedirectAsIntended::class, RedirectAsIntended::class);
         /* @end-chisel-email-verification */
     }
 
