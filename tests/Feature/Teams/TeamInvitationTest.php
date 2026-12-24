@@ -333,4 +333,27 @@ class TeamInvitationTest extends TestCase
 
         $this->assertFalse($invitedUser->fresh()->belongsToTeam($team));
     }
+
+    public function test_owner_invitations_cannot_be_created()
+    {
+        Notification::fake();
+
+        $owner = User::factory()->create();
+        $admin = User::factory()->create();
+        $team = Team::factory()->create();
+
+        $team->members()->attach($owner, ['role' => TeamRole::Owner->value]);
+        $team->members()->attach($admin, ['role' => TeamRole::Admin->value]);
+
+        $response = $this
+            ->actingAs($admin)
+            ->post(route('teams.invitations.store', $team), [
+                'email' => 'invited@example.com',
+                'role' => TeamRole::Owner->value,
+            ]);
+
+        $response->assertSessionHasErrors('role');
+
+        $this->assertDatabaseMissing('team_invitations', ['email' => 'invited@example.com']);
+    }
 }
