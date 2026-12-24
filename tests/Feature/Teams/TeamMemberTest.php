@@ -148,4 +148,22 @@ class TeamMemberTest extends TestCase
 
         $this->assertEquals($personalTeam->id, $member->fresh()->current_team_id);
     }
+
+    public function test_team_owner_role_cannot_be_changed()
+    {
+        $owner = User::factory()->create();
+        $team = Team::factory()->create();
+
+        $team->members()->attach($owner, ['role' => TeamRole::Owner->value]);
+
+        $response = $this
+            ->actingAs($owner)
+            ->patch(route('teams.members.update', [$team, $owner]), [
+                'role' => TeamRole::Member->value,
+            ]);
+
+        $response->assertForbidden();
+
+        $this->assertSame(TeamRole::Owner, $owner->fresh()->teamRole($team));
+    }
 }
