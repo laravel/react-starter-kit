@@ -50,7 +50,7 @@
         "@laravel/vite-plugin-wayfinder": "^0.1.3",
         "@types/node": "^22.13.5",
         "oxc-transform-react": "^0.156.0",
-        "vite-plus": "1.8.0"
+        "vite-plus": "1.12.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
